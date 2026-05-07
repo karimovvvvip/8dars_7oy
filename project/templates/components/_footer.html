@@ -1,0 +1,34 @@
+<footer style="background: linear-gradient(135deg, #0a0a0a, #0f0f0f); border-top: 2px solid rgba(255,215,0,0.3); margin-top: 60px;">
+    <div style="height: 3px; background: linear-gradient(90deg, transparent, #ffd700, #b8860b, #ffd700, transparent);"></div>
+    <div class="container p-4">
+        <div class="row">
+            <div class="col-lg-4">
+                <h6 style="color: #ffd700;"><i class="fas fa-crown"></i> E'lonUz</h6>
+                <p style="color: #9ca3af;">Premium marketplace for luxury items.</p>
+            </div>
+            <div class="col-lg-4">
+                <h6 style="color: #ffd700;">Linklar</h6>
+                <ul class="list-unstyled">
+                    <li><a href="{% url 'ad' %}" style="color: #9ca3af;">Bosh sahifa</a></li>
+                    {% if request.user.is_staff %}
+                    <li><a href="{% url 'ad_create' %}" style="color: #9ca3af;">E'lon qo'shish</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+            <div class="col-lg-4">
+                <h6 style="color: #ffd700;">Bog'lanish</h6>
+                <p><i class="fas fa-envelope"></i> info@luxgold.com</p>
+                <p><i class="fas fa-phone"></i> +998 71 123 45 67</p>
+            </div>
+        </div>
+    </div>
+    <div class="text-center p-3" style="background-color: rgba(0,0,0,0.5);">
+        © 2026 E'lonUz. ©Barcha huquqlar himoyalangan.
+    </div>
+</footer>
+
+<style>
+    footer a:hover {
+        color: #ffd700 !important;
+    }
+</style>

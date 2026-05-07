@@ -1,0 +1,120 @@
+<nav class="navbar navbar-expand-lg sticky-top" style="background-color: #0a0a0a !important; border-bottom: 2px solid rgba(255, 215, 0, 0.3);">
+    <div class="container-fluid">
+        <!-- Logo -->
+        <a class="navbar-brand" href="{% url 'ad' %}" style="display: flex; align-items: center; gap: 10px; padding: 5px 0;">
+            <!-- Animated icon -->
+            <div class="logo-icon" style="width: 42px; height: 42px; background: linear-gradient(135deg, #ffd700, #b8860b); border-radius: 12px; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;">
+                <i class="fas fa-crown" style="color: #0a0a0a; font-size: 20px;"></i>
+            </div>
+
+            <!-- Text -->
+            <div>
+                <div style="font-size: 20px; font-weight: 800; letter-spacing: 1.5px; line-height: 1.2;">
+                    <span style="background: linear-gradient(135deg, #ffd700, #ffed4e, #b8860b); -webkit-background-clip: text; background-clip: text; color: transparent;">E'lonUz</span>
+                </div>
+                <div style="font-size: 7px; letter-spacing: 2.5px; margin-top: -3px;">
+                    <span style="color: #ffd700;">TEZKOR</span>
+                    <span style="color: #4a4a4a; margin: 0 3px;">✦</span>
+                    <span style="color: #6c757d;">UZBEKISTAN</span>
+                </div>
+            </div>
+        </a>
+
+        <!-- Toggler button -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" style="border-color: #ffd700;">
+            <span class="navbar-toggler-icon" style="background-image: url(\"data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23ffd700' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e\");"></span>
+        </button>
+
+        <!-- Navbar links -->
+        <div class="collapse navbar-collapse" id="navbarContent">
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'ad' %}" style="color: #f9fafb; transition: 0.3s;">
+                        <i class="fas fa-home"></i> Bosh sahifa
+                    </a>
+                </li>
+                {% if request.user.is_staff %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'ad_create' %}" style="color: #f9fafb; transition: 0.3s;">
+                        <i class="fas fa-plus-circle"></i> E'lon qo'shish
+                    </a>
+                </li>
+                {% endif %}
+
+                {%if request.user.is_authenticated and request.path in '/'%}
+                <li class="nav-item">
+                    <a class="nav-link" href="?ads=mine" style="color: #f9fafb; transition: 0.3s;">
+                        <i class="fas fa-plus-circle"></i> Tanlanganlar
+                    </a>
+                </li>
+                {%endif%}
+
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" style="color: #f9fafb; transition: 0.3s;">
+                        <i class="fas fa-tags"></i> Kategoriyalar
+                    </a>
+                    <ul class="dropdown-menu" style="background-color: #0f0f0f; border: 1px solid rgba(255,215,0,0.2);">
+                        {% for category in categories %}
+                        <li>
+                            <a class="dropdown-item" href="{% url 'ad_by_category' category.id %}" style="color: #9ca3af; transition: 0.3s;">
+                                {{ category.name }}
+                            </a>
+                        </li>
+                        {% empty %}
+                        <li><a class="dropdown-item" style="color: #9ca3af;">Kategoriyalar mavjud emas</a></li>
+                        {% endfor %}
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<style>
+    /* Navbar link hover */
+    .navbar-nav .nav-link:hover {
+        color: #ffd700 !important;
+        transform: translateY(-2px);
+    }
+
+    /* Dropdown item hover */
+    .dropdown-item:hover {
+        background-color: rgba(255, 215, 0, 0.1) !important;
+        color: #ffd700 !important;
+        transform: translateX(5px);
+    }
+
+    /* Logo icon animation */
+    .logo-icon {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .navbar-brand:hover .logo-icon {
+        transform: rotate(10deg) scale(1.05);
+        box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+    }
+
+    /* Toggler focus remove */
+    .navbar-toggler:focus,
+    .navbar-toggler:active {
+        outline: none !important;
+        box-shadow: none !important;
+    }
+
+    /* Dropdown menu animation */
+    .dropdown-menu {
+        animation: dropdownFade 0.2s ease;
+    }
+
+    @keyframes dropdownFade {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>

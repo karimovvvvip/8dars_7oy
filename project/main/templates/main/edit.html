@@ -1,0 +1,623 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    /* Premium Black & Gold Theme */
+    :root {
+        --gold-primary: #ffd700;
+        --gold-light: #ffed4e;
+        --gold-dark: #b8860b;
+        --black-bg: #0a0a0a;
+        --black-card: #0f0f0f;
+        --black-input: #1a1a1a;
+        --text-light: #f9fafb;
+        --text-muted: #9ca3af;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        background: linear-gradient(135deg, #0a0a0a 0%, #141414 100%);
+        font-family: 'Segoe UI', 'Poppins', system-ui, sans-serif;
+    }
+
+    /* Smooth scroll */
+    html {
+        scroll-behavior: smooth;
+    }
+
+    /* Custom gold scrollbar */
+    ::-webkit-scrollbar {
+        width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+        background: #0a0a0a;
+    }
+    ::-webkit-scrollbar-thumb {
+        background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+        border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+        background: linear-gradient(135deg, var(--gold-light), var(--gold-primary));
+    }
+
+    /* Container animation */
+    .update-container {
+        max-width: 700px;
+        margin: 50px auto;
+        animation: fadeInUp 0.6s ease-out;
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Premium card */
+    .premium-card {
+        background: var(--black-card);
+        border-radius: 24px;
+        border: 1px solid rgba(255, 215, 0, 0.15);
+        overflow: hidden;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        transition: all 0.3s ease;
+    }
+
+    .premium-card:hover {
+        border-color: rgba(255, 215, 0, 0.3);
+        box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 215, 0, 0.1);
+    }
+
+    /* Card header with gold gradient */
+    .premium-header {
+        background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+        padding: 24px 30px;
+        position: relative;
+        overflow: hidden;
+        text-align: center;
+    }
+
+    .premium-header::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+        animation: shimmer 3s infinite;
+    }
+
+    @keyframes shimmer {
+        100% { left: 100%; }
+    }
+
+    .premium-header h2 {
+        color: #0a0a0a;
+        font-weight: 800;
+        font-size: 28px;
+        margin: 0;
+        letter-spacing: 1px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .premium-header p {
+        color: rgba(10, 10, 10, 0.8);
+        margin: 8px 0 0;
+        font-size: 14px;
+        position: relative;
+        z-index: 1;
+    }
+
+    /* Form body */
+    .premium-body {
+        padding: 30px;
+    }
+
+    /* Form groups */
+    .form-group {
+        margin-bottom: 25px;
+        position: relative;
+    }
+
+    .form-group label {
+        display: block;
+        color: var(--gold-primary);
+        font-weight: 600;
+        font-size: 14px;
+        margin-bottom: 8px;
+        letter-spacing: 0.5px;
+        transition: all 0.3s ease;
+    }
+
+    .form-group label i {
+        margin-right: 8px;
+    }
+
+    /* Input fields */
+    .premium-input,
+    .premium-textarea,
+    .premium-select {
+        width: 100%;
+        padding: 14px 18px;
+        background: var(--black-input);
+        border: 2px solid rgba(255, 215, 0, 0.2);
+        border-radius: 14px;
+        color: var(--text-light);
+        font-size: 15px;
+        transition: all 0.3s ease;
+        font-family: inherit;
+    }
+
+    .premium-input:focus,
+    .premium-textarea:focus,
+    .premium-select:focus {
+        outline: none;
+        border-color: var(--gold-primary);
+        box-shadow: 0 0 0 4px rgba(255, 215, 0, 0.1);
+        transform: translateY(-2px);
+    }
+
+    .premium-input:hover,
+    .premium-textarea:hover,
+    .premium-select:hover {
+        border-color: rgba(255, 215, 0, 0.4);
+    }
+
+    .premium-textarea {
+        min-height: 120px;
+        resize: vertical;
+    }
+
+    /* File input */
+    .file-input-wrapper {
+        position: relative;
+        display: inline-block;
+        width: 100%;
+    }
+
+    .premium-file {
+        width: 100%;
+        padding: 12px 18px;
+        background: var(--black-input);
+        border: 2px dashed rgba(255, 215, 0, 0.3);
+        border-radius: 14px;
+        color: var(--text-muted);
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .premium-file:hover {
+        border-color: var(--gold-primary);
+        background: rgba(255, 215, 0, 0.05);
+    }
+
+    .premium-file::-webkit-file-upload-button {
+        background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+        color: #0a0a0a;
+        padding: 8px 20px;
+        border: none;
+        border-radius: 40px;
+        cursor: pointer;
+        font-weight: 600;
+        margin-right: 15px;
+        transition: all 0.3s ease;
+    }
+
+    .premium-file::-webkit-file-upload-button:hover {
+        transform: scale(1.02);
+        box-shadow: 0 2px 10px rgba(255, 215, 0, 0.3);
+    }
+
+    /* Current image preview */
+    .current-image {
+        margin-top: 10px;
+        padding: 12px;
+        background: rgba(255, 215, 0, 0.05);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .current-image i {
+        color: var(--gold-primary);
+        font-size: 20px;
+    }
+
+    .current-image span {
+        color: var(--text-muted);
+        font-size: 13px;
+    }
+
+    /* Buttons */
+    .button-group {
+        display: flex;
+        gap: 15px;
+        margin-top: 30px;
+    }
+
+    .btn-gold {
+        flex: 1;
+        background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+        color: #0a0a0a;
+        border: none;
+        border-radius: 60px;
+        padding: 14px 28px;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        text-decoration: none;
+        text-align: center;
+        display: inline-block;
+    }
+
+    .btn-gold::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+        transition: left 0.5s ease;
+    }
+
+    .btn-gold:hover::before {
+        left: 100%;
+    }
+
+    .btn-gold:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(255, 215, 0, 0.4);
+        background: linear-gradient(135deg, var(--gold-light), var(--gold-primary));
+    }
+
+    .btn-gold:active {
+        transform: translateY(1px);
+    }
+
+    .btn-cancel {
+        flex: 1;
+        background: transparent;
+        color: var(--text-light);
+        border: 2px solid rgba(255, 215, 0, 0.3);
+        border-radius: 60px;
+        padding: 14px 28px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        text-align: center;
+        display: inline-block;
+    }
+
+    .btn-cancel:hover {
+        border-color: var(--gold-primary);
+        color: var(--gold-primary);
+        transform: translateY(-2px);
+        background: rgba(255, 215, 0, 0.05);
+    }
+
+    /* Loading state */
+    .btn-gold.loading {
+        pointer-events: none;
+        opacity: 0.7;
+    }
+
+    .loading-spinner {
+        display: inline-block;
+        width: 18px;
+        height: 18px;
+        border: 2px solid rgba(10, 10, 10, 0.3);
+        border-top-color: #0a0a0a;
+        border-radius: 50%;
+        animation: spin 0.6s linear infinite;
+        margin-right: 8px;
+    }
+
+    @keyframes spin {
+        to { transform: rotate(360deg); }
+    }
+
+    /* Error messages */
+    .error-message {
+        background: rgba(255, 215, 0, 0.1);
+        border-left: 3px solid var(--gold-primary);
+        padding: 12px 16px;
+        border-radius: 12px;
+        margin-bottom: 20px;
+        color: var(--gold-primary);
+        font-size: 14px;
+    }
+
+    .error-message ul {
+        margin: 5px 0 0 20px;
+    }
+
+    /* Success message */
+    .success-message {
+        background: rgba(255, 215, 0, 0.15);
+        border-left: 3px solid var(--gold-primary);
+        padding: 12px 16px;
+        border-radius: 12px;
+        margin-bottom: 20px;
+        color: var(--gold-light);
+        font-size: 14px;
+    }
+
+    /* Gold divider */
+    .gold-divider {
+        height: 2px;
+        background: linear-gradient(90deg, transparent, var(--gold-primary), var(--gold-dark), var(--gold-primary), transparent);
+        margin: 10px 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+        .update-container {
+            margin: 20px;
+        }
+        .premium-header h2 {
+            font-size: 22px;
+        }
+        .premium-body {
+            padding: 20px;
+        }
+        .button-group {
+            flex-direction: column;
+        }
+        .premium-input,
+        .premium-textarea,
+        .premium-select {
+            padding: 12px 15px;
+        }
+    }
+
+    /* Animation for form fields */
+    @keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateX(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    .form-group {
+        animation: slideIn 0.4s ease forwards;
+        opacity: 0;
+    }
+
+    .form-group:nth-child(1) { animation-delay: 0.1s; }
+    .form-group:nth-child(2) { animation-delay: 0.2s; }
+    .form-group:nth-child(3) { animation-delay: 0.3s; }
+    .form-group:nth-child(4) { animation-delay: 0.4s; }
+    .form-group:nth-child(5) { animation-delay: 0.5s; }
+    .button-group { animation: slideIn 0.4s ease 0.6s forwards; opacity: 0; }
+</style>
+
+<div class="update-container">
+    <div class="premium-card">
+        <div class="premium-header">
+            <h2>
+                <i class="fas fa-edit"></i> E'LONNI YANGILASH
+            </h2>
+            <p>✨ Oltin darajadagi e'lon tajribasi ✨</p>
+        </div>
+
+        <div class="premium-body">
+            <!-- Error messages -->
+            {% if form.errors %}
+            <div class="error-message">
+                <strong><i class="fas fa-exclamation-triangle"></i> Iltimos, quyidagi xatolarni to'g'rilang:</strong>
+                <ul>
+                    {% for field, errors in form.errors.items %}
+                        {% for error in errors %}
+                            <li>{{ field }}: {{ error }}</li>
+                        {% endfor %}
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+
+            <form method="POST" enctype="multipart/form-data" id="updateForm">
+                {% csrf_token %}
+
+                <!-- Title field -->
+                <div class="form-group">
+                    <label for="title">
+                        <i class="fas fa-heading"></i> E'lon nomi
+                    </label>
+                    <input type="text"
+                           name="title"
+                           id="title"
+                           value="{{ ad.title }}"
+                           class="premium-input"
+                           placeholder="Masalan: iPhone 14 Pro Max"
+                           required>
+                </div>
+
+                <!-- Description field -->
+                <div class="form-group">
+                    <label for="description">
+                        <i class="fas fa-align-left"></i> Tavsif
+                    </label>
+                    <textarea name="description"
+                              id="description"
+                              class="premium-textarea"
+                              placeholder="E'lon haqida to'liq ma'lumot...">{{ ad.description }}</textarea>
+                </div>
+
+                <!-- Price field -->
+                <div class="form-group">
+                    <label for="price">
+                        <i class="fas fa-dollar-sign"></i> Narxi ($)
+                    </label>
+                    <input type="number"
+                           name="price"
+                           id="price"
+                           value="{{ ad.price }}"
+                           class="premium-input"
+                           placeholder="0.00"
+                           step="0.01"
+                           required>
+                </div>
+
+                <!-- Category field -->
+                <div class="form-group">
+                    <label for="category">
+                        <i class="fas fa-tag"></i> Kategoriya
+                    </label>
+                    <select name="category" id="category" class="premium-select">
+                        {% for cat in categories %}
+                            <option value="{{ cat.id }}" {% if cat.id == ad.category.id %}selected{% endif %}>
+                                {{ cat.name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <!-- Image field -->
+                <div class="form-group">
+                    <label for="image">
+                        <i class="fas fa-image"></i> Rasm
+                    </label>
+                    <input type="file"
+                           name="image"
+                           id="image"
+                           class="premium-file"
+                           accept="image/*">
+                    {% if ad.image %}
+                    <div class="current-image">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Joriy rasm: {{ ad.image.name|slice:"20" }}...</span>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- Buttons -->
+                <div class="button-group">
+                    <button type="submit" class="btn-gold" id="submitBtn">
+                        <i class="fas fa-save"></i> Yangilash
+                    </button>
+                    <a href="{% url 'ad' %}" class="btn-cancel">
+                        <i class="fas fa-times"></i> Bekor qilish
+                    </a>
+                </div>
+            </form>
+        </div>
+
+        <div class="gold-divider"></div>
+    </div>
+</div>
+
+<script>
+    // Form submission with loading effect
+    const form = document.getElementById('updateForm');
+    const submitBtn = document.getElementById('submitBtn');
+    let isSubmitting = false;
+
+    form.addEventListener('submit', function(e) {
+        if (isSubmitting) {
+            e.preventDefault();
+            return;
+        }
+
+        // Validate required fields
+        const title = document.getElementById('title').value.trim();
+        const price = document.getElementById('price').value;
+
+        if (!title) {
+            e.preventDefault();
+            showError('Iltimos, e\'lon nomini kiriting!');
+            return;
+        }
+
+        if (!price || price <= 0) {
+            e.preventDefault();
+            showError('Iltimos, to\'g\'ri narx kiriting!');
+            return;
+        }
+
+        // Show loading state
+        isSubmitting = true;
+        submitBtn.classList.add('loading');
+        submitBtn.innerHTML = '<span class="loading-spinner"></span> Yangilanmoqda...';
+
+        // Auto-hide loading after 3 seconds (in case of slow network)
+        setTimeout(() => {
+            if (isSubmitting) {
+                isSubmitting = false;
+                submitBtn.classList.remove('loading');
+                submitBtn.innerHTML = '<i class="fas fa-save"></i> Yangilash';
+            }
+        }, 5000);
+    });
+
+    // Show error message function
+    function showError(message) {
+        const errorDiv = document.createElement('div');
+        errorDiv.className = 'error-message';
+        errorDiv.innerHTML = '<strong><i class="fas fa-exclamation-triangle"></i> ' + message + '</strong>';
+
+        const formBody = document.querySelector('.premium-body');
+        const existingError = document.querySelector('.error-message');
+
+        if (existingError) {
+            existingError.remove();
+        }
+
+        formBody.insertBefore(errorDiv, formBody.firstChild);
+
+        setTimeout(() => {
+            errorDiv.style.opacity = '0';
+            setTimeout(() => errorDiv.remove(), 300);
+        }, 3000);
+    }
+
+    // Input focus effects
+    const inputs = document.querySelectorAll('.premium-input, .premium-textarea, .premium-select');
+    inputs.forEach(input => {
+        input.addEventListener('focus', function() {
+            this.parentElement.querySelector('label').style.color = '#ffed4e';
+        });
+
+        input.addEventListener('blur', function() {
+            this.parentElement.querySelector('label').style.color = '#ffd700';
+        });
+    });
+
+    // File input preview
+    const fileInput = document.getElementById('image');
+    if (fileInput) {
+        fileInput.addEventListener('change', function(e) {
+            const fileName = e.target.files[0]?.name;
+            if (fileName) {
+                const currentImageDiv = document.querySelector('.current-image');
+                if (currentImageDiv) {
+                    currentImageDiv.innerHTML = `<i class="fas fa-upload"></i><span>Yangi rasm: ${fileName.slice(0, 30)}...</span>`;
+                }
+            }
+        });
+    }
+</script>
+
+{% endblock content %}

@@ -1,0 +1,654 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+    /* Premium Black & Gold - Minimalist with Smoke Effect */
+    :root {
+        --gold: #ffd700;
+        --gold-dark: #b8860b;
+        --bg: #0a0a0a;
+        --card: #0f0f0f;
+        --text: #f9fafb;
+        --muted: #9ca3af;
+        --save-color: #ffd700;     /* Saqlash - OLTIN */
+        --save-bg: rgba(255, 215, 0, 0.15);  /* Saqlash fon */
+        --like-color: #ff4757;      /* Like - QIZIL */
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        background: var(--bg);
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        overflow-x: hidden;
+    }
+
+    /* Smoke animation background */
+    .smoke-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        overflow: hidden;
+    }
+
+    .smoke {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle at 20% 40%, rgba(255,215,0,0.03) 0%, transparent 40%),
+                    radial-gradient(circle at 80% 60%, rgba(255,215,0,0.02) 0%, transparent 50%),
+                    radial-gradient(circle at 40% 80%, rgba(255,215,0,0.01) 0%, transparent 60%);
+    }
+
+    .smoke-particle {
+        position: absolute;
+        background: radial-gradient(circle, rgba(255,215,0,0.08) 0%, transparent 70%);
+        border-radius: 50%;
+        filter: blur(40px);
+        pointer-events: none;
+    }
+
+    .smoke-1 { width: 300px; height: 300px; top: 10%; left: -100px; animation: smokeDrift1 25s ease-in-out infinite; }
+    .smoke-2 { width: 400px; height: 400px; bottom: 20%; right: -150px; animation: smokeDrift2 30s ease-in-out infinite; }
+    .smoke-3 { width: 250px; height: 250px; top: 50%; left: 30%; animation: smokeDrift3 20s ease-in-out infinite; }
+    .smoke-4 { width: 350px; height: 350px; bottom: 10%; left: 20%; animation: smokeDrift4 28s ease-in-out infinite; }
+    .smoke-5 { width: 200px; height: 200px; top: 70%; right: 20%; animation: smokeDrift5 22s ease-in-out infinite; }
+
+    @keyframes smokeDrift1 {
+        0%,100%{transform:translate(0,0)rotate(0deg);opacity:0.3}
+        25%{transform:translate(50px,-30px)rotate(5deg);opacity:0.5}
+        50%{transform:translate(100px,-50px)rotate(10deg);opacity:0.4}
+        75%{transform:translate(50px,-20px)rotate(5deg);opacity:0.5}
+    }
+    @keyframes smokeDrift2 {
+        0%,100%{transform:translate(0,0)rotate(0deg);opacity:0.2}
+        25%{transform:translate(-60px,40px)rotate(-8deg);opacity:0.4}
+        50%{transform:translate(-120px,80px)rotate(-15deg);opacity:0.3}
+        75%{transform:translate(-60px,30px)rotate(-8deg);opacity:0.4}
+    }
+    @keyframes smokeDrift3 {
+        0%,100%{transform:translate(0,0)scale(1);opacity:0.15}
+        33%{transform:translate(30px,-60px)scale(1.2);opacity:0.3}
+        66%{transform:translate(-20px,-100px)scale(1.1);opacity:0.2}
+    }
+    @keyframes smokeDrift4 {
+        0%,100%{transform:translate(0,0)rotate(0deg);opacity:0.2}
+        20%{transform:translate(-40px,-20px)rotate(-5deg);opacity:0.35}
+        40%{transform:translate(-80px,-40px)rotate(-10deg);opacity:0.25}
+        60%{transform:translate(-40px,-60px)rotate(-5deg);opacity:0.35}
+        80%{transform:translate(20px,-30px)rotate(5deg);opacity:0.2}
+    }
+    @keyframes smokeDrift5 {
+        0%,100%{transform:translate(0,0)scale(1);opacity:0.1}
+        50%{transform:translate(40px,-50px)scale(1.3);opacity:0.25}
+    }
+
+    html { scroll-behavior: smooth; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; }
+    .fade-in { animation: fadeIn 0.5s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+    .category-card {
+        background: var(--card);
+        border-radius: 16px;
+        border: 1px solid rgba(255,215,0,0.1);
+        transition: all 0.2s ease;
+        backdrop-filter: blur(2px);
+    }
+    .category-card:hover { border-color: var(--gold); transform: translateX(5px); }
+    .category-link {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 18px;
+        color: var(--muted);
+        text-decoration: none;
+        transition: color 0.2s;
+    }
+    .category-link:hover { color: var(--gold); }
+    .category-count {
+        background: rgba(255,215,0,0.1);
+        color: var(--gold);
+        padding: 2px 8px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .main-card {
+        background: var(--card);
+        border-radius: 20px;
+        border: 1px solid rgba(255,215,0,0.1);
+        overflow: hidden;
+        backdrop-filter: blur(2px);
+    }
+    .card-header-gold {
+        background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+        padding: 14px 20px;
+    }
+    .card-header-gold h5 {
+        color: var(--bg);
+        font-weight: 700;
+        margin: 0;
+        font-size: 16px;
+        letter-spacing: 1px;
+    }
+
+    .ad-item {
+        background: var(--card);
+        border-radius: 16px;
+        border: 1px solid rgba(255,215,0,0.08);
+        margin: 16px;
+        overflow: hidden;
+        transition: all 0.2s ease;
+        position: relative;
+    }
+    .ad-item:hover { border-color: rgba(255,215,0,0.2); transform: translateY(-2px); }
+    .ad-img { width: 100%; height: 180px; object-fit: cover; transition: transform 0.3s ease; }
+    .ad-item:hover .ad-img { transform: scale(1.02); }
+    .gold-price { color: var(--gold); font-size: 22px; font-weight: 800; }
+
+    .btn-gold {
+        background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+        color: var(--bg);
+        border: none;
+        border-radius: 40px;
+        padding: 6px 20px;
+        font-weight: 600;
+        font-size: 13px;
+        text-decoration: none;
+        display: inline-block;
+    }
+    .btn-gold:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(255,215,0,0.2); color: var(--bg); }
+
+    .save-btn-wrapper { position: absolute; top: 12px; left: 12px; z-index: 10; }
+    .save-btn {
+        background: rgba(0,0,0,0.7);
+        backdrop-filter: blur(8px);
+        border: none;
+        cursor: pointer;
+        font-size: 20px;
+        border-radius: 50%;
+        color: white;
+        width: 38px;
+        height: 38px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .save-btn:hover { transform: scale(1.05); background: rgba(0,0,0,0.85); }
+    .save-btn.saved { color: var(--save-color); }
+
+    .like-btn {
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-size: 18px;
+        padding: 5px 8px;
+        border-radius: 20px;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+    .like-btn.liked { color: #ff4757; }
+
+    .grid-save-btn {
+        position: absolute;
+        top: 8px;
+        left: 8px;
+        background: rgba(0,0,0,0.7);
+        backdrop-filter: blur(8px);
+        border: none;
+        cursor: pointer;
+        font-size: 16px;
+        border-radius: 50%;
+        color: white;
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 10;
+    }
+    .grid-save-btn.saved { color: var(--save-color); }
+
+    .grid-item {
+        background: var(--card);
+        border-radius: 14px;
+        border: 1px solid rgba(255,215,0,0.08);
+        overflow: hidden;
+        transition: all 0.2s ease;
+        height: 100%;
+        position: relative;
+    }
+    .grid-item:hover { transform: translateY(-4px); border-color: rgba(255,215,0,0.2); }
+    .grid-img { width: 100%; height: 160px; object-fit: cover; }
+    .grid-body { padding: 14px; }
+    .grid-title { color: var(--text); font-weight: 600; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .grid-desc { color: var(--muted); font-size: 12px; margin-bottom: 10px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .grid-footer { background: rgba(0,0,0,0.2); padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--muted); }
+
+    .empty-state { text-align: center; padding: 50px 20px; color: var(--muted); }
+    .empty-state i { font-size: 50px; color: var(--gold); opacity: 0.5; margin-bottom: 15px; }
+    .gold-divider { height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 30px 0; opacity: 0.3; }
+
+    #scrollTop {
+        position: fixed;
+        bottom: 25px;
+        right: 25px;
+        background: var(--gold);
+        color: var(--bg);
+        border: none;
+        border-radius: 50%;
+        width: 42px;
+        height: 42px;
+        font-size: 20px;
+        cursor: pointer;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.2s ease;
+        z-index: 999;
+    }
+    #scrollTop:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(255,215,0,0.3); }
+
+    @media (max-width: 768px) {
+        .gold-price { font-size: 18px; }
+        .ad-img { height: 140px; }
+        .grid-img { height: 130px; }
+        .save-btn { width: 32px; height: 32px; font-size: 16px; }
+        .grid-save-btn { width: 28px; height: 28px; font-size: 14px; }
+    }
+
+        /* Save button styles - OLTIN RANG */
+    .save-btn-wrapper {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        z-index: 10;
+    }
+
+    .save-btn {
+        background: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(8px);
+        border: none;
+        cursor: pointer;
+        font-size: 20px;
+        padding: 8px 10px;
+        border-radius: 50%;
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        color: rgba(255, 255, 255, 0.6);  /* Saqlanmagan - OQ */
+        width: 38px;
+        height: 38px;
+    }
+
+    .save-btn:hover {
+        transform: scale(1.05);
+        background: rgba(0, 0, 0, 0.85);
+        color: var(--gold);  /* Hoverda OLTIN */
+    }
+
+    .save-btn.saved {
+        color: var(--gold);  /* Saqlangan - OLTIN RANG */
+        background: rgba(255, 215, 0, 0.2);  /* Oltin fon */
+    }
+
+    .save-btn.saved i {
+        animation: savePop 0.3s ease;
+    }
+
+    /* Grid card save button - OLTIN RANG */
+    .grid-save-btn {
+        position: absolute;
+        top: 8px;
+        left: 8px;
+        background: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(8px);
+        border: none;
+        cursor: pointer;
+        font-size: 16px;
+        padding: 6px 8px;
+        border-radius: 50%;
+        transition: all 0.2s ease;
+        color: rgba(255, 255, 255, 0.6);
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 10;
+    }
+
+    .grid-save-btn:hover {
+        transform: scale(1.05);
+        color: var(--gold);
+    }
+
+    .grid-save-btn.saved {
+        color: var(--gold);  /* Saqlangan - OLTIN RANG */
+        background: rgba(255, 215, 0, 0.2);
+    }
+
+    /* Like button styles - QIZIL RANG */
+    .like-btn {
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-size: 18px;
+        transition: all 0.2s ease;
+        padding: 5px 8px;
+        border-radius: 20px;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        color: rgba(255, 255, 255, 0.6);
+    }
+
+    .like-btn i {
+        transition: transform 0.2s ease;
+    }
+
+    .like-btn:hover i {
+        transform: scale(1.1);
+    }
+
+    .like-btn.liked {
+        color: #ff4757;  /* LIKE bosilganda QIZIL */
+    }
+
+    .like-btn.liked i {
+        animation: heartBeat 0.3s ease;
+    }
+</style>
+
+<!-- Smoke background -->
+<div class="smoke-bg">
+    <div class="smoke"></div>
+    <div class="smoke-particle smoke-1"></div>
+    <div class="smoke-particle smoke-2"></div>
+    <div class="smoke-particle smoke-3"></div>
+    <div class="smoke-particle smoke-4"></div>
+    <div class="smoke-particle smoke-5"></div>
+</div>
+
+<div class="container fade-in mt-4">
+    <div class="row g-4">
+        <!-- Sidebar -->
+        <div class="col-md-3">
+            <div class="category-card">
+                <div class="card-header-gold">
+                    <h5><i class="fas fa-tags me-2"></i>KATEGORIYALAR</h5>
+                </div>
+                <div>
+                    {% for category in categories %}
+                        <a href="{% url 'ad_by_category' category.id %}" class="category-link">
+                            <span><i class="fas fa-tag me-2" style="font-size: 11px;"></i>{{ category.name }}</span>
+                            <span class="category-count">{{ category.ad_set.count }}</span>
+                        </a>
+                    {% empty %}
+                        <div class="category-link">
+                            <span class="text-muted">Kategoriyalar mavjud emas</span>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- SAQLANGANLAR - FILTER QILISH UCHUN -->
+            {% if user.is_authenticated %}
+            <div class="category-card mt-3">
+                <div class="card-header-gold">
+                    <h5><i class="fas fa-bookmark me-2"></i>SAQLANGANLAR</h5>
+                </div>
+                <a href="?ads=1" class="category-link" id="savedAdsLink">
+                    <span><i class="fas fa-bookmark me-2"></i>Mening saqlanganlarim</span>
+                    <span class="category-count">{{ user.bookmark_set.count }}</span>
+                </a>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Main content -->
+        <div class="col-md-9">
+            <div class="main-card">
+                <div class="card-header-gold">
+                    <h5><i class="fas fa-clock me-2"></i>SO'NGGI E'LONLAR</h5>
+                </div>
+
+                {% if ads %}
+                    {% for ad in ads %}
+                    <div class="ad-item">
+                        <!-- Save button -->
+                        <div class="save-btn-wrapper">
+                            <button class="save-btn {% if user.is_authenticated and ad.is_saved_by %}saved{% endif %}"
+                                    data-ad-id="{{ ad.id }}"
+                                    data-action="bookmark">
+                                <i class="{% if user.is_authenticated and ad.is_saved_by %}fas{% else %}far{% endif %} fa-bookmark"></i>
+                            </button>
+                        </div>
+
+                        {% if ad.image %}
+                        <img src="{{ ad.image.url }}" class="ad-img" alt="{{ ad.title }}">
+                        {% endif %}
+                        <div class="p-4">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <h4 style="color: var(--text); font-weight: 700;">{{ ad.title }}</h4>
+                                <!-- Like button -->
+                                <button class="like-btn {% if user.is_authenticated and ad.is_liked_by %}liked{% endif %}"
+                                        data-ad-id="{{ ad.id }}"
+                                        data-action="like">
+                                    <i class="{% if user.is_authenticated and ad.is_liked_by %}fas{% else %}far{% endif %} fa-heart"></i>
+                                    <span class="like-count">{{ ad.like_set.count }}</span>
+                                </button>
+                            </div>
+                            <div class="gold-price mt-2">{{ ad.price }}$</div>
+                            <p class="text-muted mt-2 mb-3" style="font-size: 13px;">{{ ad.description|truncatewords:12 }}</p>
+                            <a href="{% url 'ad_detail' ad.pk %}" class="btn-gold">
+                                <i class="fas fa-eye me-1"></i> Batafsil
+                            </a>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="empty-state">
+                        <i class="fas fa-box-open"></i>
+                        <h6>Hozircha e'lonlar mavjud emas</h6>
+                        <small>Birinchi bo'lib e'lon qo'shing</small>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Gold divider -->
+    <div class="gold-divider"></div>
+
+    <!-- Grid section -->
+    <div class="row g-3 mt-1">
+        {% for ad in page.objects_list %}
+        <div class="col-6 col-md-4 col-lg-3">
+            <div class="grid-item">
+                <button class="grid-save-btn {% if user.is_authenticated and ad.is_saved_by %}saved{% endif %}"
+                        data-ad-id="{{ ad.id }}"
+                        data-action="bookmark">
+                    <i class="{% if user.is_authenticated and ad.is_saved_by %}fas{% else %}far{% endif %} fa-bookmark"></i>
+                </button>
+
+                {% if ad.image %}
+                <img src="{{ ad.image.url }}" class="grid-img" alt="{{ ad.title }}">
+                {% else %}
+                <div class="grid-img d-flex align-items-center justify-content-center" style="background: #1a1a1a;">
+                    <i class="fas fa-image" style="color: rgba(255,215,0,0.3); font-size: 30px;"></i>
+                </div>
+                {% endif %}
+                <div class="grid-body">
+                    <div class="grid-title">{{ ad.title }}</div>
+                    <div class="grid-desc">{{ ad.description|truncatewords:8 }}</div>
+                    <div class="gold-price" style="font-size: 16px;">{{ ad.price }}$</div>
+                </div>
+                <div class="grid-footer">
+                    <div class="d-flex align-items-center gap-2">
+                        <span><i class="far fa-calendar-alt me-1"></i> {{ ad.updated|date:"d.m.Y" }}</span>
+                        <button class="like-btn {% if user.is_authenticated and ad.is_liked_by %}liked{% endif %}"
+                                data-ad-id="{{ ad.id }}"
+                                data-action="like"
+                                style="font-size: 14px; padding: 2px 6px;">
+                            <i class="{% if user.is_authenticated and ad.is_liked_by %}fas{% else %}far{% endif %} fa-heart"></i>
+                            <span class="like-count">{{ ad.like_set.count }}</span>
+                        </button>
+                    </div>
+                    <a href="{% url 'ad_detail' ad.pk %}" style="color: var(--gold);">
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="empty-state">
+                <i class="fas fa-ad"></i>
+                <p class="mb-0">Qo'shimcha e'lonlar mavjud emas</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<button id="scrollTop" onclick="scrollToTop()">↑</button>
+
+<script>
+    function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+    window.addEventListener('scroll', function() {
+        const btn = document.getElementById('scrollTop');
+        if (window.scrollY > 300) {
+            btn.style.opacity = '1';
+            btn.style.visibility = 'visible';
+        } else {
+            btn.style.opacity = '0';
+            btn.style.visibility = 'hidden';
+        }
+    });
+
+    const items = document.querySelectorAll('.grid-item');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, { threshold: 0.1 });
+
+    items.forEach(item => {
+        item.style.opacity = '0';
+        item.style.transform = 'translateY(15px)';
+        item.style.transition = 'all 0.3s ease';
+        observer.observe(item);
+    });
+
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+
+    const csrftoken = getCookie('csrftoken');
+
+    function handleAction(button, action, adId) {
+        const icon = button.querySelector('i');
+        const isLike = action === 'like';
+        let url = isLike ? `/ads/${adId}/like/` : `/ads/${adId}/bookmark/add/`;
+
+        fetch(url, {
+            method: 'POST',
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest',
+                'Content-Type': 'application/json',
+                'X-CSRFToken': csrftoken
+            },
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (!isLike) {
+                if (data.saved) {
+                    button.classList.add('saved');
+                    icon.classList.remove('far');
+                    icon.classList.add('fas');
+                } else {
+                    button.classList.remove('saved');
+                    icon.classList.remove('fas');
+                    icon.classList.add('far');
+                }
+            } else {
+                if (data.liked) {
+                    button.classList.add('liked');
+                    icon.classList.remove('far');
+                    icon.classList.add('fas');
+                } else {
+                    button.classList.remove('liked');
+                    icon.classList.remove('fas');
+                    icon.classList.add('far');
+                }
+                const countSpan = button.querySelector('.like-count');
+                if (countSpan) {
+                    countSpan.textContent = data.total_likes;
+                }
+            }
+        })
+        .catch(error => console.error('Error:', error));
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        // Bookmark buttons
+        document.querySelectorAll('.save-btn, .grid-save-btn').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                {% if not user.is_authenticated %}
+                    window.location.href = '{% url "ad" %}';
+                    return;
+                {% endif %}
+                const adId = this.getAttribute('data-ad-id');
+                handleAction(this, 'bookmark', adId);
+            });
+        });
+
+        // Like buttons
+        document.querySelectorAll('.like-btn').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                {% if not user.is_authenticated %}
+                    window.location.href = '{% url "ad" %}';
+                    return;
+                {% endif %}
+                const adId = this.getAttribute('data-ad-id');
+                handleAction(this, 'like', adId);
+            });
+        });
+    });
+</script>
+{%include 'main/components/pagination.html'%}
+{% endblock %}

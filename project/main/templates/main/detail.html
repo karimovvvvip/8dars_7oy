@@ -1,0 +1,510 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    :root {
+        --gold: #ffd700;
+        --gold-dark: #b8860b;
+        --gold-light: #ffed4e;
+        --bg: #0a0a0a;
+        --card: #0f0f0f;
+        --text: #f9fafb;
+        --muted: #9ca3af;
+    }
+
+    .detail-page {
+        background: var(--bg);
+        min-height: calc(100vh - 76px);
+        padding: 40px 0;
+        position: relative;
+    }
+
+    /* Animated background */
+    .detail-page::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: radial-gradient(circle at 50% 0%, rgba(255,215,0,0.05), transparent 70%);
+        pointer-events: none;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+        width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+        background: var(--bg);
+    }
+    ::-webkit-scrollbar-thumb {
+        background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+        border-radius: 10px;
+    }
+
+    /* Main card */
+    .detail-card {
+        background: var(--card);
+        border-radius: 28px;
+        border: 1px solid rgba(255,215,0,0.12);
+        overflow: hidden;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        animation: fadeInUp 0.5s ease-out;
+        position: relative;
+    }
+
+    .detail-card:hover {
+        border-color: rgba(255,215,0,0.3);
+        transform: translateY(-3px);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Image container */
+    .image-wrapper {
+        position: relative;
+        overflow: hidden;
+        background: #1a1a1a;
+    }
+
+    .detail-img {
+        width: 100%;
+        max-height: 450px;
+        object-fit: cover;
+        transition: transform 0.5s ease, filter 0.3s ease;
+    }
+
+    .detail-card:hover .detail-img {
+        transform: scale(1.02);
+        filter: brightness(1.05);
+    }
+
+    /* Premium badge */
+    .premium-badge {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+        color: var(--bg);
+        padding: 6px 16px;
+        border-radius: 40px;
+        font-size: 12px;
+        font-weight: 700;
+        z-index: 10;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        animation: badgePulse 2s infinite;
+    }
+
+    @keyframes badgePulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+    }
+
+    /* Category tag */
+    .category-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: rgba(255,215,0,0.1);
+        color: var(--gold);
+        padding: 5px 14px;
+        border-radius: 30px;
+        font-size: 12px;
+        font-weight: 500;
+        transition: all 0.2s;
+    }
+
+    .category-tag:hover {
+        background: rgba(255,215,0,0.2);
+        transform: translateX(3px);
+    }
+
+    /* Title */
+    .detail-title {
+        color: var(--text);
+        font-size: 32px;
+        font-weight: 800;
+        margin: 20px 0 16px;
+        line-height: 1.3;
+        background: linear-gradient(135deg, var(--text), var(--gold-light));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    /* Price */
+    .detail-price {
+        background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+        color: var(--bg);
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 28px;
+        border-radius: 60px;
+        font-size: 26px;
+        font-weight: 800;
+        margin: 16px 0;
+        box-shadow: 0 6px 20px rgba(255,215,0,0.2);
+        transition: all 0.2s;
+    }
+
+    .detail-price:hover {
+        transform: scale(1.02);
+        box-shadow: 0 8px 25px rgba(255,215,0,0.3);
+    }
+
+    /* Description */
+    .detail-desc {
+        background: rgba(255,255,255,0.02);
+        padding: 22px;
+        border-radius: 20px;
+        margin: 24px 0;
+        color: var(--muted);
+        line-height: 1.8;
+        font-size: 15px;
+        border: 1px solid rgba(255,215,0,0.05);
+        transition: all 0.2s;
+    }
+
+    .detail-desc:hover {
+        border-color: rgba(255,215,0,0.15);
+        background: rgba(255,255,255,0.03);
+    }
+
+    /* Info items */
+    .info-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin: 24px 0;
+    }
+
+    .info-item {
+        background: rgba(255,215,0,0.05);
+        padding: 8px 18px;
+        border-radius: 40px;
+        font-size: 13px;
+        color: var(--muted);
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.2s;
+        border: 1px solid rgba(255,215,0,0.05);
+    }
+
+    .info-item:hover {
+        background: rgba(255,215,0,0.1);
+        border-color: rgba(255,215,0,0.2);
+        transform: translateY(-2px);
+    }
+
+    .info-item i {
+        color: var(--gold);
+    }
+
+    /* Divider */
+    .gold-divider {
+        height: 2px;
+        background: linear-gradient(90deg, transparent, var(--gold), var(--gold-dark), var(--gold), transparent);
+        margin: 20px 0;
+        opacity: 0.4;
+    }
+
+    /* Buttons */
+    .btn-back {
+        background: rgba(255,215,0,0.08);
+        border: 1px solid rgba(255,215,0,0.2);
+        color: var(--text);
+        padding: 10px 26px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+        transition: all 0.2s;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .btn-back:hover {
+        background: rgba(255,215,0,0.15);
+        border-color: var(--gold);
+        color: var(--gold);
+        transform: translateX(-4px);
+    }
+
+    .btn-edit {
+        background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+        color: var(--bg);
+        padding: 10px 26px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 700;
+        transition: all 0.2s;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: 0 2px 8px rgba(255,215,0,0.2);
+    }
+
+    .btn-edit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 18px rgba(255,215,0,0.35);
+        color: var(--bg);
+        background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    }
+
+    .btn-delete {
+        background: rgba(220, 38, 38, 0.9);
+        color: white;
+        padding: 10px 26px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 700;
+        transition: all 0.2s;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border: none;
+        cursor: pointer;
+    }
+
+    .btn-delete:hover {
+        background: #dc2626;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 18px rgba(220,38,38,0.35);
+    }
+
+    .btn-delete:active {
+        transform: translateY(0);
+    }
+
+    .footer-actions {
+        padding: 20px 28px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        background: rgba(0,0,0,0.2);
+        border-top: 1px solid rgba(255,215,0,0.08);
+    }
+
+    /* Loading effect */
+    @keyframes spin {
+        to { transform: rotate(360deg); }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .detail-page { padding: 20px 0; }
+        .detail-title { font-size: 24px; }
+        .detail-price { font-size: 20px; padding: 8px 20px; }
+        .detail-desc { font-size: 14px; padding: 16px; }
+        .footer-actions { flex-direction: column; padding: 20px; }
+        .btn-group { width: 100%; display: flex; gap: 10px; }
+        .btn-group a, .btn-group button { flex: 1; text-align: center; justify-content: center; }
+        .info-item { font-size: 11px; padding: 6px 12px; }
+    }
+</style>
+
+<div class="detail-page">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="detail-card">
+                    <!-- Image section -->
+                    <div class="image-wrapper">
+                        {% if ad.image %}
+                            <img src="{{ ad.image.url }}" class="detail-img" alt="{{ ad.title }}">
+                            <div class="premium-badge">
+                                <i class="fas fa-crown"></i> PREMIUM
+                            </div>
+                        {% else %}
+                            <div class="image-wrapper d-flex align-items-center justify-content-center" style="height: 320px; background: linear-gradient(145deg, #1a1a1a, #0f0f0f);">
+                                <i class="fas fa-image fa-5x" style="color: rgba(255,215,0,0.15);"></i>
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Content -->
+                    <div class="p-4 p-md-5">
+                        {% if ad.category %}
+                        <div class="category-tag">
+                            <i class="fas fa-tag"></i> {{ ad.category.name }}
+                        </div>
+                        {% endif %}
+
+                        <h1 class="detail-title">{{ ad.title }}</h1>
+
+                        <div class="detail-price">
+                            <i class="fas fa-gem"></i> {{ ad.price }} so'm
+                        </div>
+
+                        <div class="detail-desc">
+                            <i class="fas fa-align-left me-2" style="color: var(--gold);"></i>
+                            {{ ad.description|default:"Tavsif mavjud emas" }}
+                        </div>
+
+                        <div class="card_body">
+
+                        <a>
+                            <i>Elon muliflari</i>
+                        </a>
+
+
+                            {% for author in ad.author.all%}
+                            <p>
+                                <a href="" class="btn btn-light">{{author}}</a>
+                            </p>
+                            {%endfor%}
+                        </div>
+                        <div class="card-body">
+                            <h>Tashkilot</h>
+                            <p>{{ad.organization}}</p>
+                        </div>
+
+                        <div class="info-row">
+                            <div class="info-item">
+                                <i class="far fa-calendar-alt"></i> {{ ad.created_at|date:"d.m.Y H:i" }}
+                            </div>
+                            <div class="info-item">
+                                <i class="far fa-edit"></i> {{ ad.updated|date:"d.m.Y H:i" }}
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-eye"></i> {{ ad.views|default:"0" }} ko'rish
+                            </div>
+                        </div>
+                    </div>
+                <div class="card-body">
+    {% if request.user.is_authenticated %}
+        <form method="post" action="{% url 'create_comment' ad.pk %}">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button class="btn btn-success">Save</button>
+        </form>
+    {% else %}
+        <p>Izoh qoldirish uchun login qiling <a href="index.html">Login</a></p>
+    {% endif %}
+</div>
+
+{% for comment in comments %}
+    <div class="card-body d-flex justify-content-between">
+        <div>
+            <p>{{ comment.text }}</p>
+            {% if comment.edited %}  <!-- ✅ To'g'ri -->
+                <p style="font-size: 9pt;">(Tahrirlangan)</p>
+            {% endif %}  <!-- ✅ 'endif' bo'lishi kerak, 'endfor' emas -->
+        </div>
+        <div>
+            <p>
+                <i>by</i> :
+                <a href="">{{ comment.user.username }}</a>&nbsp;&nbsp;
+
+                {% if comment.user == request.user %}
+                    <a href="{% url 'update_comment' ad_id=ad.pk comment_id=comment.pk %}">✏️</a>&nbsp;&nbsp;
+                {% endif %}
+
+                {% if comment.user == request.user or request.user.is_superuser %}
+                    <a href="{% url 'delete_comment' ad_id=ad.pk comment_id=comment.pk %}">🗑</a>&nbsp;&nbsp;
+                {% endif %}
+            </p>
+            <p style="font-size: 9pt">{{ comment.created }}</p>
+        </div>
+    </div>
+{% endfor %}
+
+                    <div class="gold-divider mx-4"></div>
+
+                    <div class="footer-actions">
+                        <a href="{% url 'ad' %}" class="btn-back">
+                            <i class="fas fa-arrow-left"></i> Orqaga
+                        </a>
+
+                        {% if request.user.is_staff %}
+                        <div class="btn-group">
+                            <a href="{% url 'ad_update' ad.pk %}" class="btn-edit">
+                                <i class="fas fa-edit"></i> Tahrirlash
+                            </a>
+                            <button class="btn-delete" id="deleteBtn">
+                                <i class="fas fa-trash-alt"></i> O'chirish
+                            </button>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Delete confirmation with custom modal
+    const deleteBtn = document.getElementById('deleteBtn');
+    if (deleteBtn) {
+        deleteBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+
+            // Custom confirm dialog
+            const modal = document.createElement('div');
+            modal.innerHTML = `
+                <div style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 10000; display: flex; justify-content: center; align-items: center; animation: fadeInModal 0.2s ease;">
+                    <div style="background: #0f0f0f; border: 2px solid #ffd700; border-radius: 28px; padding: 32px; max-width: 380px; text-align: center; animation: scaleInModal 0.2s ease;">
+                        <i class="fas fa-exclamation-triangle" style="font-size: 55px; color: #ffd700; margin-bottom: 15px;"></i>
+                        <h3 style="color: #ffd700; margin-bottom: 10px;">DIQQAT!</h3>
+                        <p style="color: #9ca3af; margin-bottom: 25px;">Rostdan ham bu e'lonni o'chirmoqchimisiz?<br>Bu amal qaytarilmaydi!</p>
+                        <div style="display: flex; gap: 12px; justify-content: center;">
+                            <button id="confirmDel" style="background: linear-gradient(135deg, #ffd700, #b8860b); color: #0a0a0a; border: none; padding: 10px 28px; border-radius: 50px; font-weight: 700; cursor: pointer; transition: all 0.2s;">HA</button>
+                            <button id="cancelDel" style="background: transparent; border: 2px solid #ffd700; color: #ffd700; padding: 10px 28px; border-radius: 50px; font-weight: 700; cursor: pointer; transition: all 0.2s;">YO'Q</button>
+                        </div>
+                    </div>
+                </div>
+                <style>
+                    @keyframes fadeInModal {
+                        from { opacity: 0; }
+                        to { opacity: 1; }
+                    }
+                    @keyframes scaleInModal {
+                        from { transform: scale(0.9); opacity: 0; }
+                        to { transform: scale(1); opacity: 1; }
+                    }
+                </style>
+            `;
+
+            document.body.appendChild(modal);
+            document.body.style.overflow = 'hidden';
+
+            document.getElementById('confirmDel').onclick = () => {
+                window.location.href = "{% url 'ad_delete' ad.pk %}";
+            };
+            document.getElementById('cancelDel').onclick = () => {
+                modal.remove();
+                document.body.style.overflow = '';
+            };
+            modal.onclick = (e) => {
+                if (e.target === modal) {
+                    modal.remove();
+                    document.body.style.overflow = '';
+                }
+            };
+        });
+    }
+</script>
+{% endblock content %}

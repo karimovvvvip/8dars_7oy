@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E'lonni o'chirish - Premium</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* Premium orqa fon effekti */
+        body::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 215, 0, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        /* Premium kartochka */
+        .premium-card {
+            background: #0f0f0f;
+            border-radius: 32px;
+            max-width: 500px;
+            width: 100%;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.8), 0 0 0 1px rgba(255, 215, 0, 0.2);
+            position: relative;
+            z-index: 1;
+            animation: cardFloat 0.5s ease-out;
+        }
+
+        @keyframes cardFloat {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Oltin chiziq */
+        .gold-border {
+            height: 4px;
+            background: linear-gradient(90deg, #ffd700, #ffed4e, #ffd700, #b8860b, #ffd700);
+            background-size: 200% 100%;
+            animation: goldShine 3s linear infinite;
+        }
+
+        @keyframes goldShine {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 200% 0%; }
+        }
+
+        /* Header */
+        .premium-header {
+            padding: 32px 28px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .premium-header h1 {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 50%, #b8860b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 1px;
+        }
+
+        .premium-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #ffd700, #b8860b);
+            color: #0a0a0a;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 4px 12px;
+            border-radius: 50px;
+            margin-top: 10px;
+            letter-spacing: 1px;
+        }
+
+        /* Body */
+        .premium-body {
+            padding: 0 28px 32px;
+        }
+
+        /* Premium icon - yangilangan */
+        .premium-icon {
+            text-align: center;
+            font-size: 64px;
+            margin: 10px 0;
+            filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.3));
+            animation: iconPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes iconPulse {
+            0%, 100% {
+                transform: scale(1);
+                filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.3));
+            }
+            50% {
+                transform: scale(1.05);
+                filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.6));
+            }
+        }
+
+        /* E'lon nomi */
+        .ad-premium {
+            background: linear-gradient(135deg, #1a1a1a 0%, #141414 100%);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 20px;
+            padding: 18px;
+            text-align: center;
+            margin: 20px 0;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .ad-premium:hover {
+            border-color: rgba(255, 215, 0, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .ad-premium::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.1), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            100% { left: 100%; }
+        }
+
+        .ad-premium span {
+            font-size: 12px;
+            color: #ffd700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .ad-premium h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #ffffff;
+            word-break: break-word;
+        }
+
+        /* Warning premium */
+        .warning-premium {
+            background: rgba(255, 215, 0, 0.08);
+            border-left: 3px solid #ffd700;
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+        }
+
+        .warning-premium:hover {
+            background: rgba(255, 215, 0, 0.12);
+            border-left-width: 5px;
+        }
+
+        .warning-premium p {
+            color: #ffd700;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* Info premium */
+        .info-premium {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+        }
+
+        .info-premium:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .info-premium p {
+            color: #aaaaaa;
+            font-size: 13px;
+        }
+
+        /* Checkbox premium */
+        .checkbox-premium {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            margin: 20px 0;
+            cursor: pointer;
+            background: rgba(255, 215, 0, 0.03);
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .checkbox-premium:hover {
+            background: rgba(255, 215, 0, 0.08);
+        }
+
+        .checkbox-premium input {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: #ffd700;
+        }
+
+        .checkbox-premium label {
+            color: #e0e0e0;
+            font-size: 14px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        /* Buttons premium */
+        .buttons-premium {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .btn-premium {
+            flex: 1;
+            padding: 14px;
+            font-size: 15px;
+            font-weight: 700;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            text-align: center;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-premium::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-premium:hover::before {
+            left: 100%;
+        }
+
+        .btn-delete-premium {
+            background: linear-gradient(135deg, #ffd700, #b8860b);
+            color: #0a0a0a;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .btn-delete-premium:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.5);
+        }
+
+        .btn-delete-premium:active:not(:disabled) {
+            transform: translateY(1px);
+        }
+
+        .btn-delete-premium:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-cancel-premium {
+            background: rgba(255, 255, 255, 0.08);
+            color: #cccccc;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .btn-cancel-premium:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 215, 0, 0.5);
+            transform: translateY(-2px);
+        }
+
+        /* Countdown premium */
+        .countdown-premium {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 12px;
+            color: #ffd700;
+            opacity: 0.7;
+            padding: 8px;
+            border-radius: 30px;
+            background: rgba(255, 215, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        /* Loading animation */
+        @keyframes loadingSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(10,10,10,0.3);
+            border-top-color: #0a0a0a;
+            border-radius: 50%;
+            animation: loadingSpin 0.6s linear infinite;
+            margin-right: 8px;
+        }
+
+        /* Responsive */
+        @media (max-width: 550px) {
+            .premium-header h1 {
+                font-size: 22px;
+            }
+            .buttons-premium {
+                flex-direction: column;
+            }
+            .premium-body {
+                padding: 0 20px 28px;
+            }
+            .premium-header {
+                padding: 24px 20px 16px;
+            }
+            .premium-icon {
+                font-size: 50px;
+            }
+            .ad-premium h3 {
+                font-size: 17px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="premium-card">
+        <div class="gold-border"></div>
+
+        <div class="premium-header">
+            <h1>🗑️ E'LONNI O'CHIRISH</h1>
+            <div class="premium-badge">⭐ ADMIN PANEL ⭐</div>
+        </div>
+
+        <div class="premium-body">
+            <!-- Yangilangan icon - stikersiz -->
+            <div class="premium-icon">
+                ⚠️
+            </div>
+
+            <!-- E'lon nomi -->
+            <div class="ad-premium">
+                <span>📌 O'CHIRILADIGAN E'LON</span>
+                <h3>{{ ad.title }}</h3>
+            </div>
+
+            <!-- Warning -->
+            <div class="warning-premium">
+                <p>⚡ DIQQAT! BU AMAL QAYTARIB BO'LMAYDI! ⚡</p>
+            </div>
+
+            <!-- Info -->
+            <div class="info-premium">
+                <p>💎 E'lon va unga tegishli barcha ma'lumotlar butunlay o'chirib tashlanadi</p>
+            </div>
+
+            <!-- Checkbox -->
+            <label class="checkbox-premium">
+                <input type="checkbox" id="confirmCheckbox">
+                <label for="confirmCheckbox">✅ Tushundim, e'lonni o'chirishga roziman</label>
+            </label>
+
+            <!-- Form -->
+            <form method="POST" id="deleteForm">
+                {% csrf_token %}
+                <div class="buttons-premium">
+                    <button type="submit" class="btn-premium btn-delete-premium" id="deleteBtn" disabled>
+                        🗑️ HA, O'CHIRISH
+                    </button>
+                    <a href="{% url 'ad' %}" class="btn-premium btn-cancel-premium">
+                        ❌ BEKOR QILISH
+                    </a>
+                </div>
+            </form>
+
+            <div class="countdown-premium" id="countdownText"></div>
+        </div>
+
+        <div class="gold-border"></div>
+    </div>
+
+    <script>
+        const checkbox = document.getElementById('confirmCheckbox');
+        const deleteBtn = document.getElementById('deleteBtn');
+        const deleteForm = document.getElementById('deleteForm');
+        const countdownText = document.getElementById('countdownText');
+
+        let seconds = 3;
+        let canDelete = false;
+        let interval;
+
+        function startCountdown() {
+            seconds = 3;
+            canDelete = false;
+            deleteBtn.disabled = true;
+            countdownText.innerHTML = `⏳ ${seconds} soniyadan keyin o'chirish tugmasi faollashadi...`;
+
+            interval = setInterval(() => {
+                seconds--;
+                if (seconds > 0) {
+                    countdownText.innerHTML = `⏳ ${seconds} soniyadan keyin faollashadi...`;
+                } else if (seconds === 0) {
+                    clearInterval(interval);
+                    countdownText.innerHTML = '✅ O\'chirish tugmasi faollashdi';
+                    canDelete = true;
+                    checkButton();
+                    setTimeout(() => {
+                        countdownText.style.opacity = '0';
+                        setTimeout(() => {
+                            countdownText.innerHTML = '';
+                            countdownText.style.opacity = '0.7';
+                        }, 300);
+                    }, 2000);
+                }
+            }, 1000);
+        }
+
+        function checkButton() {
+            if (checkbox.checked && canDelete) {
+                deleteBtn.disabled = false;
+            } else {
+                deleteBtn.disabled = true;
+            }
+        }
+
+        checkbox.addEventListener('change', checkButton);
+
+        deleteForm.addEventListener('submit', function(e) {
+            if (!checkbox.checked) {
+                e.preventDefault();
+                showAlert('⚠️ Iltimos, tasdiqlash katakchasini belgilang!', '#ffd700');
+                return;
+            }
+
+            if (!canDelete) {
+                e.preventDefault();
+                showAlert('⏳ Iltimos, biroz kuting!', '#ffd700');
+                return;
+            }
+
+            if (!confirm('⚠️ ROSTDAN HAM O\'CHIRMOQCHIMISIZ?\n\nBu amalni qaytarib bo\'lmaydi!')) {
+                e.preventDefault();
+                return;
+            }
+
+            // Loading holati
+            deleteBtn.innerHTML = '<span class="loading-spinner"></span> O\'CHIRILMOQDA...';
+            deleteBtn.disabled = true;
+        });
+
+        // Chiroyli alert
+        function showAlert(message, color) {
+            const alertDiv = document.createElement('div');
+            alertDiv.innerHTML = message;
+            alertDiv.style.cssText = `
+                position: fixed;
+                top: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: #0f0f0f;
+                border: 2px solid ${color};
+                color: ${color};
+                padding: 12px 24px;
+                border-radius: 50px;
+                font-size: 14px;
+                font-weight: 600;
+                z-index: 10000;
+                animation: slideDown 0.3s ease;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            `;
+            document.body.appendChild(alertDiv);
+            setTimeout(() => {
+                alertDiv.style.animation = 'slideUp 0.3s ease';
+                setTimeout(() => alertDiv.remove(), 300);
+            }, 2500);
+        }
+
+        // Alert animatsiyalari
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideDown {
+                from {
+                    opacity: 0;
+                    transform: translateX(-50%) translateY(-20px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateX(-50%) translateY(0);
+                }
+            }
+            @keyframes slideUp {
+                from {
+                    opacity: 1;
+                    transform: translateX(-50%) translateY(0);
+                }
+                to {
+                    opacity: 0;
+                    transform: translateX(-50%) translateY(-20px);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        startCountdown();
+    </script>
+</body>
+</html>
